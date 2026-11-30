@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>FW App</title>
 <style>
   :root { color-scheme: light dark; }
@@ -11,6 +11,10 @@
          font-family: -apple-system, system-ui, "Segoe UI", sans-serif; background: #161519; color: #fff; }
   p { font-size: 20px; padding: 0 24px; }
 </style>
+<script>
+  // Hidden page: opened only by FW App with a Paddle transaction (?_ptxn=…). Anyone else goes to the FW App home page.
+  if (!/[?&]_ptxn=txn_[a-z0-9]+/i.test(location.search)) { location.replace('/fwapp/'); }
+</script>
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 </head>
 <body>
