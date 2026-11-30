@@ -20,23 +20,43 @@
 <body>
 <p id="m">جارٍ فتح صفحة الدفع…</p>
 <script>
-  // FW App's Paddle default payment link (2026-11-30). SANDBOX until the owner moves Paddle to live:
-  // then remove the Environment line and put the live client-side token (public by design) below.
+  // FW App's Paddle default payment link. Each Paddle account's default payment link picks its environment (PADDLE-COMPLETE-1130):
+  //   sandbox account: https://www.wabfit.com/fwapp/pay.html?env=sandbox   live account: https://www.wabfit.com/fwapp/pay.html (plain)
+  // Client-side tokens are public by design. The live token stays empty until the owner's live account exists; while it is empty, or when
+  // env is anything else, the page never opens a checkout (it never falls back to live silently).
+  var CONFIG = {
+    sandbox: { token: 'test_b0bd53edd0937a936201692096f' },
+    live: { token: '' }
+  };
   var BACK = 'https://iutbhtjbnkvorfkffmij.supabase.co/functions/v1/pay-checkout?';
+  var PAID = '/fwapp/paid.html';
   var m = document.getElementById('m');
-  Paddle.Environment.set('sandbox');
-  Paddle.Initialize({
-    token: 'test_b0bd53edd0937a936201692096f',
-    eventCallback: function (e) {
-      if (e && e.name === 'checkout.completed') {
-        m.textContent = 'تم الدفع، ارجع إلى FW App.';
-        var r = e.data && e.data.custom_data && e.data.custom_data.return_url;
-        if (typeof r === 'string' && r.indexOf(BACK) === 0) { location.href = r; }
-      } else if (e && e.name === 'checkout.closed') {
-        m.textContent = 'أُغلقت صفحة الدفع. ارجع إلى FW App.';
+  function envOf(search) {
+    var q = new URLSearchParams(search);
+    if (!q.has('env')) return 'live';
+    var v = q.get('env');
+    return v === 'sandbox' || v === 'live' ? v : null;
+  }
+  var env = envOf(location.search);
+  var cfg = env === null ? null : CONFIG[env];
+  var okToken = cfg && typeof cfg.token === 'string' && (env === 'sandbox' ? /^test_[a-z0-9]+$/i : /^live_[a-z0-9]+$/i).test(cfg.token);
+  if (!okToken || typeof Paddle === 'undefined') {
+    m.textContent = 'تعذّر فتح الدفع. ارجع إلى FW App وحاول مرة أخرى.';
+  } else {
+    if (env === 'sandbox') Paddle.Environment.set('sandbox');
+    Paddle.Initialize({
+      token: cfg.token,
+      eventCallback: function (e) {
+        if (e && e.name === 'checkout.completed') {
+          m.textContent = 'تم الدفع، ارجع إلى FW App.';
+          var r = e.data && e.data.custom_data && e.data.custom_data.return_url;
+          location.href = typeof r === 'string' && r.indexOf(BACK) === 0 ? r : PAID;
+        } else if (e && e.name === 'checkout.closed') {
+          m.textContent = 'أُغلقت صفحة الدفع. ارجع إلى FW App.';
+        }
       }
-    }
-  });
+    });
+  }
 </script>
 </body>
 </html>
