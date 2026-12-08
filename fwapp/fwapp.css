@@ -1,0 +1,129 @@
+/*
+ * FW App legal and help pages (/fwapp/ only; WabFit's pages keep ../assets/site.css).
+ * Direction B of SITE-LEGAL-1209, "Numbered sheet".
+ * IBM Plex Sans Arabic (SIL OFL, self-hosted in ./fonts, no request to Google),
+ * the document on one sheet over the app's grouped ground, every section numbered
+ * in FW orange (Latin digits), the contents at the head of the sheet.
+ * No script, no external request.
+ */
+@font-face { font-family: 'FW Plex'; src: url('./fonts/plex-arabic-400-ar.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'FW Plex'; src: url('./fonts/plex-arabic-700-ar.woff2') format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'FW Plex'; src: url('./fonts/plex-arabic-400-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2190-2193, U+2026, U+00A9; }
+@font-face { font-family: 'FW Plex'; src: url('./fonts/plex-arabic-700-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2190-2193, U+2026, U+00A9; }
+:root {
+  color-scheme: light dark;
+  --ground: #f2f2f7;
+  --sheet: #ffffff;
+  --text: #1c1c1e;
+  --body: #3a3a3f;
+  --muted: #6c6c72;
+  --line: rgba(60, 60, 67, 0.14);
+  --tint: rgba(255, 149, 0, 0.11);
+  --accent: #9a5200;
+  --num: #c46a00;
+  --sans: 'FW Plex', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #000000;
+    --sheet: #1c1c1e;
+    --text: #f2f2f7;
+    --body: #d1d1d6;
+    --muted: #98989f;
+    --line: rgba(235, 235, 245, 0.14);
+    --tint: rgba(255, 159, 10, 0.17);
+    --accent: #ff9f0a;
+    --num: #ff9f0a;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--ground); color: var(--body); font: 17px/1.8 var(--sans); -webkit-font-smoothing: antialiased; }
+[lang='en'] { line-height: 1.65; }
+
+.bar {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px;
+  height: 56px; padding: 0 max(16px, calc((100vw - 46rem) / 2));
+  background: var(--ground);
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 17px; direction: ltr; }
+.brand img { border-radius: 8px; display: block; width: 30px; height: 30px; }
+.lang {
+  margin-inline-start: auto; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px;
+  border-radius: 999px; background: var(--sheet); color: var(--text); text-decoration: none; font-size: 15px; font-weight: 700;
+}
+.to-ar { display: none; }
+
+.page { max-width: 46rem; margin: 0 auto; padding: 4px 12px 80px; }
+.doc { background: var(--sheet); border-radius: 22px; padding: 28px 22px 32px; counter-reset: sec; }
+h1 .nb, .nb { white-space: nowrap; }
+h1 { color: var(--text); font-weight: 700; font-size: clamp(27px, 5.6vw, 38px); line-height: 1.35; margin: 0 0 14px; text-wrap: balance; }
+.lead { color: var(--text); font-size: 18.5px; margin: 0 0 24px; }
+h2 { color: var(--text); font-size: 20px; line-height: 1.45; font-weight: 700; margin: 40px 0 10px; display: flex; gap: 12px; align-items: baseline; }
+.numbered h2[id]::before {
+  counter-increment: sec; content: counter(sec, decimal-leading-zero);
+  color: var(--num); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; direction: ltr;
+}
+p { margin: 0 0 16px; }
+ul, ol { margin: 0 0 16px; padding-inline-start: 1.2em; }
+li { margin: 0 0 10px; }
+li::marker { color: var(--num); }
+strong { color: var(--text); font-weight: 700; }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+hr { border: 0; height: 24px; margin: 0; }
+
+/* contents: one numbered list at the head of the sheet */
+.rail, .toc-m { background: var(--ground); border-radius: 16px; margin: 0 0 8px; counter-reset: toc; }
+.rail { display: none; padding: 16px 20px 10px; }
+.rail-title { margin: 0 0 6px; color: var(--muted); font-size: 14px; font-weight: 700; }
+.rail ol, .toc-m ol { list-style: none; margin: 0; padding: 0; }
+.rail li, .toc-m li { margin: 0; }
+.rail a, .toc-m a { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; color: var(--text); text-decoration: none; }
+.rail a::before, .toc-m a::before {
+  counter-increment: toc; content: counter(toc, decimal-leading-zero);
+  color: var(--num); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; direction: ltr;
+}
+.toc-m { padding: 0 18px; }
+.toc-m summary {
+  min-height: 50px; display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; list-style: none; color: var(--text); font-weight: 700; font-size: 16px;
+}
+.toc-m summary::-webkit-details-marker { display: none; }
+/* a down chevron that turns up when open: vertical, so it never needs mirroring */
+.toc-m summary::after {
+  content: ''; width: 8px; height: 8px; margin: -4px 4px 0;
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform 0.2s;
+}
+.toc-m[open] summary::after { transform: translateY(4px) rotate(-135deg); }
+.toc-m ol { padding-bottom: 10px; }
+
+@media (min-width: 760px) {
+  body { font-size: 18px; }
+  .page { padding-top: 12px; }
+  .doc > :not(.rail):not(h1) { max-width: 36rem; }
+  .doc[lang='en'] > :not(h1):not(.rail) { max-width: 36rem; }
+  .doc { padding: 56px 64px 64px; border-radius: 28px; }
+  .rail { display: block; }
+  .rail ol { columns: 2; column-gap: 32px; }
+  .rail li { break-inside: avoid; }
+  .toc-m { display: none; }
+}
+
+@supports selector(:has(a)) {
+  body:not(:has(#en:target, #en :target)) #en,
+  body:not(:has(#en:target, #en :target)) .page > hr,
+  body:has(#en:target, #en :target) #ar,
+  body:has(#en:target, #en :target) .page > hr { display: none; }
+  body:has(#en:target, #en :target) .to-ar { display: inline-flex; }
+  body:has(#en:target, #en :target) .to-en { display: none; }
+  body:has(#en:target, #en :target) .bar { direction: ltr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* the FW App home: its four links as one grouped list */
+.p-index .doc ul { list-style: none; padding: 0; margin: 8px 0 24px; background: var(--ground); border-radius: 16px; overflow: hidden; }
+.p-index .doc li { margin: 0; }
+.p-index .doc li + li a { box-shadow: inset 0 1px 0 var(--line); }
+.p-index .doc li a { display: flex; align-items: center; min-height: 52px; padding: 0 18px; color: var(--text); text-decoration: none; font-weight: 700; }
+.p-index .doc li a:hover { color: var(--accent); }

@@ -5,13 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FW App</title>
 <meta name="description" content="FW App — navigation on your phone and your car screen">
-<link rel="stylesheet" href="../assets/site.css">
-<style>li { color: var(--muted); margin: 0 0 8px; }</style>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="./fwapp.css">
 </head>
-<body>
-<div class="wrap">
-
-<h1>FW App</h1>
+<body class="p-index">
+<header class="bar" data-chrome>
+<a class="brand" href="./index.html"><img src="./icon.png" width="30" height="30" alt=""><span>FW App</span></a>
+<a class="lang to-en" href="#en" lang="en" hreflang="en">English</a>
+<a class="lang to-ar" href="#ar" lang="ar" hreflang="ar">العربية</a>
+</header>
+<main class="page">
+<article id="ar" class="doc">
+<h1><span class="nb">FW App</span></h1>
 <p>ملاحة على هاتفك وعلى شاشة سيارتك.</p>
 <ul>
 <li><a href="privacy.html">سياسة الخصوصية</a></li>
@@ -20,11 +25,10 @@
 <li><a href="open-data.html">بيانات الخرائط المفتوحة</a></li>
 </ul>
 <p>للتواصل: <a href="mailto:wabfit.developer@gmail.com">wabfit.developer@gmail.com</a></p>
-
+</article>
 <hr>
-
-<div dir="ltr" lang="en">
-<h1>FW App</h1>
+<article id="en" class="doc" dir="ltr" lang="en">
+<h1><span class="nb">FW App</span></h1>
 <p>Navigation on your phone and your car screen.</p>
 <ul>
 <li><a href="privacy.html">Privacy policy</a></li>
@@ -33,8 +37,7 @@
 <li><a href="open-data.html">Open map data</a></li>
 </ul>
 <p>Contact: <a href="mailto:wabfit.developer@gmail.com">wabfit.developer@gmail.com</a></p>
-</div>
-
-</div>
+</article>
+</main>
 </body>
 </html>
